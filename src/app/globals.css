@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/*
+ * PPC design tokens
+ * Brand colours are sampled directly from the official PPC logo:
+ *   navy #002856 · orange #ED7E22 · blue #1B63AA
+ * Orange is used for accents and button fills (with navy text). For orange
+ * text on white, use `orange-700`, which meets WCAG AA contrast.
+ */
+@theme {
+  --color-navy-50: #eef3f9;
+  --color-navy-100: #d6e1ef;
+  --color-navy-200: #a9bfdc;
+  --color-navy-300: #6f91bf;
+  --color-navy-500: #1b4b85;
+  --color-navy-700: #0a3a72;
+  --color-navy-800: #00306a;
+  --color-navy-900: #002856;
+  --color-navy-950: #001a3a;
+
+  --color-orange-50: #fdf3ea;
+  --color-orange-100: #fbe2cb;
+  --color-orange-300: #f4ac6c;
+  --color-orange-400: #f1953f;
+  --color-orange-500: #ed7e22;
+  --color-orange-600: #d26a12;
+  --color-orange-700: #a8520b;
+
+  --color-brand-blue: #1b63aa;
+
+  --color-ink: #0e1b2c;
+  --color-muted: #4f5f73;
+  --color-line: #dde3ea;
+  --color-surface: #f5f7fa;
+  --color-surface-2: #eceff4;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-display), ui-serif, Georgia, serif;
+
+  --container-site: 80rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-orange-500);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-orange-100);
+    color: var(--color-navy-950);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small uppercase label used above headings */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-orange-700);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 2rem;
+    height: 2px;
+    background: var(--color-orange-500);
+  }
+  .eyebrow-light {
+    color: var(--color-orange-300);
+  }
+
+  /* Long-form editorial text */
+  .prose-ppc > * + * {
+    margin-top: 1.15em;
+  }
+  .prose-ppc {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--color-ink);
+  }
+  .prose-ppc h2 {
+    font-size: 1.6rem;
+    line-height: 1.25;
+    margin-top: 2em;
+    color: var(--color-navy-900);
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    border-radius: 2px;
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .field:hover {
+    border-color: var(--color-navy-200);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-navy-700);
+    box-shadow: 0 0 0 3px rgb(0 40 86 / 0.12);
+  }
+  .field[aria-invalid="true"] {
+    border-color: #b42318;
+  }
+
+  /* Subtle line pattern echoing the laurel and book lines of the logo */
+  .pattern-lines {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.045) 0 1px,
+      transparent 1px 14px
+    );
+  }
+}
+
+/* Scroll-linked reveal: CSS only, progressive enhancement, no JS needed. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: ppc-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+@keyframes ppc-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ppc-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-in {
+  animation: ppc-hero-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
