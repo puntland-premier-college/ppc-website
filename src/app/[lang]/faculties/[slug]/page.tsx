@@ -14,7 +14,9 @@ import { Suspense } from "react";
 import { DetailPageSkeleton } from "@/components/ui/skeletons";
 export async function generateStaticParams() {
   const catalog = await getCatalog();
-  return locales.flatMap((lang) => catalog.faculties.map((f) => ({ lang, slug: f.slug })));
+  const params = locales.flatMap((lang) => catalog.faculties.map((f) => ({ lang, slug: f.slug })));
+  // Cache Components needs at least one param; an empty catalog builds a placeholder that 404s.
+  return params.length ? params : locales.map((lang) => ({ lang, slug: "__placeholder__" }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/faculties/[slug]">) {
