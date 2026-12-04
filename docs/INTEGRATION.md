@@ -67,3 +67,24 @@ told the form is not connected rather than falsely told it was sent.
 News lives in `src/content/news.ts` (all current articles are flagged `isSample`). To
 move news into a CMS or Supabase, replace `getNews()` / `getArticle()` with the same
 signatures.
+
+## 5. Online applications (`/[lang]/apply`)
+
+The "Apply Now" buttons open the website's own application form when
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` point at the PPC
+platform's Supabase project (and `NEXT_PUBLIC_APPLY_URL` is empty).
+
+* The platform migration `20261204100000_online_admission_applications.sql` must be
+  applied. It adds public database functions only (`public_admission_programs`,
+  `submit_online_application`, `attach_online_application_document`,
+  `finish_online_application`); the anon key gets no table access.
+* Flow: the form posts details to `/api/apply` (validation, honeypot, per-address
+  limit), then the browser uploads each document straight to the
+  `admission-documents` bucket under `online/{application}/{one-time token}/…`
+  (serverless request limits are too small for scans), then `/api/apply` finishes it.
+  The applicant gets a reference such as `APP-2026-00001`.
+* Required documents: photo, national ID / passport, secondary certificate and
+  transcript (plus transfer documents for transfer applicants), matching what the
+  platform needs to register a student.
+* Staff review applications in the platform under **Students → Online applications**:
+  accept (opens the registration wizard pre-filled), mark under review, or reject with a reason.
