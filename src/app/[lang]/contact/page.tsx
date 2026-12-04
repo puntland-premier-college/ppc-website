@@ -28,7 +28,16 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const info = [
     { Icon: Mail, label: t.info.email, value: c.email ? <a className="text-navy-700 hover:underline" href={`mailto:${c.email}`}>{c.email}</a> : tbc },
     { Icon: Inbox, label: t.info.admissionsEmail, value: c.admissionsEmail ? <a className="text-navy-700 hover:underline" href={`mailto:${c.admissionsEmail}`}>{c.admissionsEmail}</a> : tbc },
-    { Icon: Phone, label: t.info.phone, value: c.phone ? <a className="text-navy-700 hover:underline" href={`tel:${c.phone.replace(/\s/g, "")}`}>{c.phone}</a> : tbc },
+    {
+      Icon: Phone,
+      label: t.info.phone,
+      value: c.phone ? (
+        <>
+          <a className="block text-navy-700 hover:underline" href={`tel:${c.phone.replace(/\s/g, "")}`}>{c.phone}</a>
+          {c.phoneLocal ? <span className="block text-muted">{c.phoneLocal}</span> : null}
+        </>
+      ) : tbc,
+    },
     { Icon: MapPin, label: t.info.address, value: c.address ? c.address.map((l) => <span key={l} className="block">{l}</span>) : tbc },
     { Icon: Clock, label: t.info.hours, value: c.officeHours ? tx(c.officeHours, lang) : tbc },
   ];
@@ -90,7 +99,13 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
               <Share2 aria-hidden className="size-5 text-orange-600" />
               {t.social.title}
             </h2>
-            {siteConfig.social.every((s) => !s.url) ? <p className="mt-2 text-sm text-muted">{t.social.text}</p> : null}
+            {siteConfig.socialHandle ? (
+              <p className="mt-3 text-ink">
+                {t.social.handle} <strong className="text-navy-900">{siteConfig.socialHandle}</strong>
+              </p>
+            ) : siteConfig.social.every((s) => !s.url) ? (
+              <p className="mt-2 text-sm text-muted">{t.social.text}</p>
+            ) : null}
             <ul className="mt-5 grid grid-cols-2 gap-2">
               {siteConfig.social.map((s) => (
                 <li key={s.id}>
@@ -100,8 +115,9 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                       <span className="sr-only"> ({dict.a11y.externalLink})</span>
                     </a>
                   ) : (
-                    <span className="block border border-dashed border-navy-200 px-4 py-2.5 text-sm text-muted" title={dict.common.toBeConfirmed}>
+                    <span className="block border border-line bg-white px-4 py-2.5 text-sm text-ink" title={siteConfig.socialHandle ?? dict.common.toBeConfirmed}>
                       {s.label}
+                      {siteConfig.socialHandle ? <span className="block text-xs text-muted">{siteConfig.socialHandle}</span> : null}
                     </span>
                   )}
                 </li>
@@ -113,7 +129,23 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
 
       <section aria-labelledby="map-title" className="border-t border-line">
         <Container className="py-16 sm:py-20">
-          <h2 id="map-title" className="text-3xl font-semibold text-navy-900">{t.map.title}</h2>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 id="map-title" className="text-3xl font-semibold text-navy-900">{t.map.title}</h2>
+              {c.address ? (
+                <p className="mt-2 flex items-center gap-2 text-muted">
+                  <MapPin aria-hidden className="size-4 text-orange-600" />
+                  {c.address.join(", ")}
+                </p>
+              ) : null}
+            </div>
+            {c.mapLink ? (
+              <a href={c.mapLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 self-start border border-navy-900 px-5 py-2.5 text-sm font-semibold text-navy-900 hover:bg-navy-900 hover:text-white sm:self-auto">
+                {t.map.open}
+                <span className="sr-only"> ({dict.a11y.externalLink})</span>
+              </a>
+            ) : null}
+          </div>
           <div className="mt-8 h-80 overflow-hidden border border-line sm:h-auto sm:aspect-[16/7] sm:min-h-72">
             {c.mapEmbedUrl ? (
               <iframe src={c.mapEmbedUrl} title={t.map.frameTitle} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-full w-full border-0" />

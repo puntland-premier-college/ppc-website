@@ -7,7 +7,6 @@ import { fmt, tx } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
-import { SampleNotice } from "@/components/ui/notices";
 import { CoursesCatalog } from "@/components/academics/courses-catalog";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/courses">) {
@@ -39,7 +38,6 @@ export default async function CoursesPage({ params }: PageProps<"/[lang]/courses
         crumbs={[{ label: dict.nav.home, href: href(lang) }, { label: dict.nav.courses }]}
       />
       <Container className="py-14 sm:py-20">
-        {catalog.isSample ? <SampleNotice className="mb-10" title={c.sampleDataTitle} text={c.sampleDataText} /> : null}
         <CoursesCatalog
           courses={courses}
           faculties={catalog.faculties.map((f) => ({ value: f.slug, label: tx(f.name, lang) }))}

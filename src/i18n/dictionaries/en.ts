@@ -51,9 +51,6 @@ const en = {
     },
   },
   common: {
-    sampleDataTitle: "Sample academic data",
-    sampleDataText:
-      "The faculties, departments, programs and courses shown here are illustrative samples used while the website is being built. They will be replaced with official PPC information.",
     sampleContent: "Sample content",
     toBeConfirmed: "To be confirmed",
     draft: "Draft for approval",
@@ -600,13 +597,15 @@ const en = {
       },
     },
     map: {
-      title: "Campus location",
+      title: "Headquarters location",
+      open: "Open in Google Maps",
       placeholder: "The campus map will appear here once the official address is confirmed.",
       frameTitle: "Map showing the location of Puntland Premier College",
     },
     social: {
       title: "Follow PPC",
       text: "Official social media accounts will be linked here once confirmed.",
+      handle: "Find us on social media as",
     },
   },
   studentServices: {

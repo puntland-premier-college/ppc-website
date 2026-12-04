@@ -8,7 +8,6 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { ButtonLink } from "@/components/ui/button";
-import { SampleNotice } from "@/components/ui/notices";
 import { ProgramCard } from "@/components/academics/program-card";
 
 export async function generateStaticParams() {
@@ -60,7 +59,6 @@ export default async function FacultyPage({ params }: PageProps<"/[lang]/faculti
 
       <section aria-labelledby="depts" className="py-16 sm:py-20">
         <Container>
-          {catalog.isSample ? <SampleNotice className="mb-12" title={dict.common.sampleDataTitle} text={dict.common.sampleDataText} /> : null}
           <h2 id="depts" className="text-3xl font-semibold text-navy-900 sm:text-4xl">{t.detailDepartmentsTitle}</h2>
           <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
             {depts.map((d) => {

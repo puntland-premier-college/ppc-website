@@ -9,7 +9,6 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { ButtonLink } from "@/components/ui/button";
-import { SampleNotice } from "@/components/ui/notices";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/faculties">) {
   const { lang } = await params;
@@ -35,7 +34,6 @@ export default async function FacultiesPage({ params }: PageProps<"/[lang]/facul
         crumbs={[{ label: dict.nav.home, href: href(lang) }, { label: dict.nav.faculties }]}
       />
       <Container className="py-16 sm:py-20">
-        {catalog.isSample ? <SampleNotice title={dict.common.sampleDataTitle} text={dict.common.sampleDataText} /> : null}
         <div className="mt-12 space-y-20 sm:space-y-24">
           {catalog.faculties.map((f, i) => {
             const depts = departmentsOfFaculty(catalog, f.slug);

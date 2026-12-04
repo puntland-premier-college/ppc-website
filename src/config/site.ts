@@ -20,14 +20,23 @@ export const siteConfig = {
   logo: "/brand/ppc-logo.png",
 
   contact: {
-    email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL) as string | null,
-    admissionsEmail: env(process.env.NEXT_PUBLIC_ADMISSIONS_EMAIL) as string | null,
-    phone: env(process.env.NEXT_PUBLIC_CONTACT_PHONE) as string | null,
+    email: (env(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "info@ppc.edu.so") as string | null,
+    admissionsEmail: (env(process.env.NEXT_PUBLIC_ADMISSIONS_EMAIL) ?? "admission@ppc.edu.so") as string | null,
+    /** International format (used for tel: links); the local format is shown next to it. */
+    phone: (env(process.env.NEXT_PUBLIC_CONTACT_PHONE) ?? "+252 904 822 768") as string | null,
+    phoneLocal: "904 822 768" as string | null,
     /** Street address, one line per entry. */
-    address: null as string[] | null,
-    officeHours: null as { en: string; so: string } | null,
+    address: ["Islan Mohamed Road", "Aaga Huruuse Mall", "Garowe, Somalia"] as string[] | null,
+    // Placeholder hours: none are published online yet. Confirm with the college office.
+    officeHours: {
+      en: "Saturday – Thursday, 8:00 AM – 4:00 PM (Friday closed)",
+      so: "Sabti – Khamiis, 8:00 subaxnimo – 4:00 galabnimo (Jimcaha waa xiran yahay)",
+    } as { en: string; so: string } | null,
     /** Google Maps (or similar) embed URL for the campus location. */
-    mapEmbedUrl: env(process.env.NEXT_PUBLIC_MAP_EMBED_URL) as string | null,
+    mapEmbedUrl: (env(process.env.NEXT_PUBLIC_MAP_EMBED_URL) ??
+      "https://www.google.com/maps?q=Aaga+Huruuse+Mall,+Islan+Mohamed+Road,+Garowe,+Somalia&z=16&output=embed") as string | null,
+    /** Opens the headquarters in Google Maps (directions on phones). */
+    mapLink: "https://www.google.com/maps/search/?api=1&query=Aaga+Huruuse+Mall,+Islan+Mohamed+Road,+Garowe,+Somalia" as string | null,
   },
 
   /** Official social media accounts. Labels are shown even when the URL is not yet known. */
@@ -39,6 +48,8 @@ export const siteConfig = {
     { id: "instagram", label: "Instagram", url: env(process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM) },
     { id: "tiktok", label: "TikTok", url: env(process.env.NEXT_PUBLIC_SOCIAL_TIKTOK) },
   ] as { id: string; label: string; url: string | null }[],
+  /** The college uses one handle on every social platform. */
+  socialHandle: "@PPC-LEARNING" as string | null,
 
   /**
    * Links into the existing PPC academic / e-learning platform.

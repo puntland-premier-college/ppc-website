@@ -27,7 +27,6 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { SampleNotice } from "@/components/ui/notices";
 import { JsonLd } from "@/components/ui/json-ld";
 import { FacultyCard } from "@/components/academics/faculty-card";
 import { ProgramCard } from "@/components/academics/program-card";
@@ -176,7 +175,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               {h.faculties.cta}
             </ButtonLink>
           </div>
-          {catalog.isSample ? <SampleNotice className="mt-8" title={dict.common.sampleDataTitle} text={dict.common.sampleDataText} /> : null}
           <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {catalog.faculties.map((f, i) => {
               const count = departmentsOfFaculty(catalog, f.slug).length;

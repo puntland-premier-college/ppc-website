@@ -90,7 +90,10 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
             <p className="flex items-start gap-2.5">
               <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-orange-400" />
               {contact.phone ? (
-                <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="hover:text-white">{contact.phone}</a>
+                <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="hover:text-white">
+                  {contact.phone}
+                  {contact.phoneLocal ? <span className="opacity-75"> · {contact.phoneLocal}</span> : null}
+                </a>
               ) : (
                 <span className="italic opacity-75">{dict.contact.info.phone}: {dict.common.toBeConfirmed}</span>
               )}
@@ -139,6 +142,8 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
                   </li>
                 ))}
               </ul>
+            ) : siteConfig.socialHandle ? (
+              <span>{siteConfig.socialHandle}</span>
             ) : null}
             <a href="/sitemap.xml" className="hover:text-white">{f.sitemap}</a>
             <LanguageSwitcher current={locale} label={dict.a11y.language} switchToLabel={dict.a11y.switchTo} tone="light" />

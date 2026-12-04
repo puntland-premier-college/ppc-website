@@ -51,9 +51,6 @@ const so: Dictionary = {
     },
   },
   common: {
-    sampleDataTitle: "Xog tusaale ah",
-    sampleDataText:
-      "Kulliyadaha, waaxyaha, barnaamijyada iyo koorsooyinka halkan ku muuqda waa tusaalooyin la isticmaalay inta website-ka la dhisayo. Waxaa beddeli doona macluumaadka rasmiga ah ee PPC.",
     sampleContent: "Nuxur tusaale ah",
     toBeConfirmed: "Waa la xaqiijin doonaa",
     draft: "Qabyo sugaysa ansixin",
@@ -600,11 +597,13 @@ const so: Dictionary = {
       },
     },
     map: {
-      title: "Goobta xarunta",
+      title: "Goobta xarunta dhexe",
+      open: "Ka fur Google Maps",
       placeholder: "Khariidadda xarunta halkan ayay ka muuqan doontaa marka cinwaanka rasmiga ah la xaqiijiyo.",
       frameTitle: "Khariidad muujinaysa goobta Puntland Premier College",
     },
     social: {
+      handle: "Naga raadi baraha bulshada adigoo isticmaalaya",
       title: "Raac PPC",
       text: "Akoonnada rasmiga ah ee baraha bulshada halkan ayaa lagu xiri doonaa marka la xaqiijiyo.",
     },

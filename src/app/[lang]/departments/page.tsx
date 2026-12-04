@@ -8,7 +8,6 @@ import { tx } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
-import { SampleNotice } from "@/components/ui/notices";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/departments">) {
   const { lang } = await params;
@@ -34,7 +33,6 @@ export default async function DepartmentsPage({ params }: PageProps<"/[lang]/dep
         crumbs={[{ label: dict.nav.home, href: href(lang) }, { label: dict.nav.departments }]}
       />
       <Container className="py-16 sm:py-20">
-        {catalog.isSample ? <SampleNotice title={dict.common.sampleDataTitle} text={dict.common.sampleDataText} /> : null}
 
         <nav aria-label={t.jumpTo} className="mt-10 flex flex-wrap gap-2">
           {catalog.faculties.map((f) => (

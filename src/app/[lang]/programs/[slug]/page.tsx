@@ -12,7 +12,7 @@ import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { ButtonLink } from "@/components/ui/button";
 import { JsonLd } from "@/components/ui/json-ld";
-import { Placeholder, SampleNotice } from "@/components/ui/notices";
+import { Placeholder } from "@/components/ui/notices";
 import { ProgramCard } from "@/components/academics/program-card";
 
 export async function generateStaticParams() {
@@ -94,7 +94,6 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
 
       <Container className="grid grid-cols-1 gap-12 py-16 sm:py-20 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          {catalog.isSample ? <SampleNotice className="mb-10" title={c.sampleDataTitle} text={c.sampleDataText} /> : null}
 
           <section aria-labelledby="overview">
             <h2 id="overview" className="text-3xl font-semibold text-navy-900">{t.overview}</h2>
