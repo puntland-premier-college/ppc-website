@@ -119,10 +119,17 @@ export const newsArticles: NewsArticle[] = [
   },
 ];
 
+/**
+ * Only real (non-sample) articles are published. While there are none, the News
+ * section is hidden from the menu, home page, footer and sitemap, and /news is a 404.
+ */
+export const publishedNews = newsArticles.filter((a) => !a.isSample);
+export const hasNews = publishedNews.length > 0;
+
 export function getNews() {
-  return [...newsArticles].sort((a, b) => b.date.localeCompare(a.date));
+  return [...publishedNews].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function getArticle(slug: string) {
-  return newsArticles.find((a) => a.slug === slug);
+  return publishedNews.find((a) => a.slug === slug);
 }

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { newsArticles } from "@/content/news";
+import { getNews, hasNews } from "@/content/news";
 import { getCatalog } from "@/lib/academics";
 import { locales } from "@/i18n/config";
 
@@ -14,12 +14,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/departments", priority: 0.7 },
     { path: "/programs", priority: 0.9 },
     { path: "/courses", priority: 0.7 },
-    { path: "/news", priority: 0.7 },
+    ...(hasNews ? [{ path: "/news", priority: 0.7 }] : []),
     { path: "/contact", priority: 0.6 },
     { path: "/student-services", priority: 0.5 },
     ...catalog.faculties.map((f) => ({ path: `/faculties/${f.slug}`, priority: 0.7 })),
     ...catalog.programs.map((p) => ({ path: `/programs/${p.slug}`, priority: 0.8 })),
-    ...newsArticles.map((a) => ({ path: `/news/${a.slug}`, priority: 0.5, lastModified: a.date })),
+    ...getNews().map((a) => ({ path: `/news/${a.slug}`, priority: 0.5, lastModified: a.date })),
   ];
 
   return paths.flatMap(({ path, priority, lastModified }) =>

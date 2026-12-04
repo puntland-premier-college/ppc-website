@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { Loader2 } from "lucide-react";
 
 import { ApplicationForm } from "@/components/forms/application-form";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { ApplicationFormSkeleton } from "@/components/ui/skeletons";
 import { PageHero } from "@/components/ui/page-hero";
 import { hasLocale, href, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -59,11 +59,7 @@ export default async function ApplyPage({ params }: PageProps<"/[lang]/apply">) 
         <Container>
           <div className="mx-auto max-w-4xl">
           <Suspense
-            fallback={
-              <p className="flex items-center gap-2 text-muted">
-                <Loader2 aria-hidden className="size-4 animate-spin" />
-              </p>
-            }
+            fallback={<ApplicationFormSkeleton />}
           >
             <ApplicationLoader lang={lang} />
           </Suspense>

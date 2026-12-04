@@ -2,8 +2,7 @@
  * English dictionary — the source of truth for all interface copy.
  * The Somali dictionary (so.ts) must have exactly the same shape.
  *
- * Text marked as DRAFT (vision, mission, values, etc.) is proposed wording
- * for PPC to review and approve; it is labelled as a draft on the site.
+ * Vision, mission and values are PPC's approved wording.
  */
 const en = {
   meta: {
@@ -46,7 +45,7 @@ const en = {
     academicsMenu: {
       faculties: "Our faculties and what they teach",
       departments: "Departments grouped by faculty",
-      programs: "Search certificates, diplomas and degrees",
+      programs: "Search short courses, diplomas and degrees",
       courses: "Browse the course catalog",
     },
   },
@@ -96,6 +95,7 @@ const en = {
     publishedOn: "Published",
     externalNotConfigured: "Link not yet connected",
     levels: {
+      short_course: "Short course",
       certificate: "Certificate",
       diploma: "Diploma",
       bachelor: "Bachelor's degree",
@@ -149,7 +149,7 @@ const en = {
     programs: {
       eyebrow: "Featured programs",
       title: "Programs that open doors",
-      text: "From certificates to bachelor's degrees, find a program that matches your goals.",
+      text: "From short professional courses and two-year diplomas to four-year bachelor's degrees, find a program that matches your goals.",
     },
     why: {
       eyebrow: "Why choose PPC",
@@ -159,7 +159,7 @@ const en = {
         { title: "Dedicated educators", text: "Lecturers who know their students, set high standards and help every learner meet them." },
         { title: "Learning on campus and online", text: "Classroom study is complemented by a digital platform for materials, assignments and communication." },
         { title: "Supportive community", text: "Academic advising and student services that help you settle in, stay on track and succeed." },
-        { title: "Clear pathways", text: "Certificate, diploma and degree routes that let you start where you are and keep progressing." },
+        { title: "Clear pathways", text: "Short course, diploma and bachelor's degree routes that let you start where you are and keep progressing." },
         { title: "Values-driven education", text: "An environment grounded in integrity, respect and service to the community." },
       ],
     },
@@ -193,7 +193,7 @@ const en = {
   about: {
     meta: {
       title: "About PPC",
-      description: "Learn about Puntland Premier College: our vision, mission, core values, academic philosophy and leadership.",
+      description: "Learn about Puntland Premier College: our vision, mission, core values and academic philosophy.",
     },
     hero: {
       eyebrow: "About PPC",
@@ -288,7 +288,7 @@ const en = {
     hero: {
       eyebrow: "Academics",
       title: "Academic programs",
-      text: "Search certificates, diplomas and degrees, and filter by faculty, department or level to find the right program for you.",
+      text: "Search short courses, diplomas and bachelor's degrees, and filter by faculty, department or level to find the right program for you.",
     },
     searchPlaceholder: "Search by program name, code or keyword",
     allFaculties: "All faculties",
@@ -299,9 +299,9 @@ const en = {
       keyFacts: "Key facts",
       admission: "Admission information",
       admissionGeneric:
-        "Admission requirements for this program will be published by the Admissions Office. Please see the Admissions page for the application process, or contact the Admissions Office for guidance.",
+        "Apply online in about 15 minutes with your secondary school certificate, transcript, ID and a passport-size photo. See the Admissions page for the steps, or contact the Admissions Office for guidance.",
       courses: "Courses in this program",
-      noCourses: "The course list for this program will be published soon.",
+      noCourses: "The course list for this program is being prepared. Contact the Admissions Office for details.",
       relatedPrograms: "Related programs",
       applyTitle: "Interested in this program?",
       applyText: "Review the admissions process and start your application.",
@@ -342,8 +342,8 @@ const en = {
       title: "Ways to apply",
       online: {
         title: "Apply online",
-        text: "Submit your application through the PPC online application system.",
-        notConnected: "The online application link will appear here once the PPC application system is connected to this website.",
+        text: "Fill in the online application form, upload your documents and get an application reference number straight away.",
+        notConnected: "Online applications are not open right now. Please apply in person or contact the Admissions Office.",
       },
       inPerson: {
         title: "Apply in person",
@@ -353,34 +353,35 @@ const en = {
     requirements: {
       eyebrow: "Admission requirements",
       title: "What you will need",
-      text: "Official admission requirements are set by the college and may vary by program. The list below shows the kinds of documents typically requested; the confirmed requirements will be published here by the Admissions Office.",
+      text: "These are the documents every application needs. You upload them as clear photos or scans (PDF, JPG or PNG) in the online form, or bring them to the Admissions Office.",
       items: [
-        { title: "Academic records", text: "Secondary school certificate and transcripts, or equivalent qualifications." },
-        { title: "Identification", text: "A valid form of identification and recent passport-size photographs." },
-        { title: "Program-specific requirements", text: "Some programs may have additional subject or entry requirements." },
-        { title: "Application form", text: "A completed application form with accurate personal and contact details." },
+        { title: "Secondary school certificate", text: "Your secondary school certificate, or an equivalent qualification." },
+        { title: "Academic transcript", text: "The transcript or results slip from your last school." },
+        { title: "ID and photo", text: "National ID or passport, and a recent passport-size photograph." },
+        { title: "Transfer documents", text: "Transfer students only: records from your previous institution." },
       ],
-      notice: "Official requirements, fees and deadlines have not yet been published on this website. Please confirm all details with the Admissions Office before applying.",
+      notice: "For tuition fees and intake dates, please contact the Admissions Office.",
     },
     steps: {
       eyebrow: "Application steps",
       title: "From application to enrollment",
       items: [
-        { title: "Choose your program", text: "Explore the programs catalog and select the program that fits your goals." },
-        { title: "Prepare your documents", text: "Gather your academic records, identification and any program-specific documents." },
-        { title: "Submit your application", text: "Apply online or at the Admissions Office, and keep a copy of your submission." },
-        { title: "Receive your decision", text: "The Admissions Office will review your application and contact you about next steps and enrollment." },
+        { title: "Choose your program", text: "Explore the programs catalog and pick the short course, diploma or bachelor's program that fits your goals." },
+        { title: "Prepare your documents", text: "Have your certificate, transcript, ID and a passport-size photo ready as photos or scans." },
+        { title: "Apply online", text: "Fill in the online form and upload your documents. You receive an application reference number." },
+        { title: "Receive your decision", text: "The Admissions Office reviews your application and contacts you. Accepted students are registered and receive their student portal account." },
       ],
     },
     faq: {
       eyebrow: "FAQ",
       title: "Frequently asked questions",
       items: [
-        { q: "When can I apply?", a: "Application periods and deadlines are announced by the Admissions Office. They will be published on this website and in the News section once confirmed." },
-        { q: "How much are the tuition fees?", a: "Official fee information has not yet been published on this website. Please contact the Admissions Office for current fees." },
-        { q: "Can I apply for more than one program?", a: "Please contact the Admissions Office to confirm whether you can list more than one program choice on your application." },
+        { q: "When can I apply?", a: "You can send your application online at any time. The Admissions Office will tell you the intake and start date for your program." },
+        { q: "How much are the tuition fees?", a: "Please contact the Admissions Office for current fees. After you enroll, your invoices and payments appear in your student portal." },
+        { q: "Can I apply for more than one program?", a: "Each online application is for one program. Contact the Admissions Office if you are unsure which program to choose." },
+        { q: "How will I know the decision?", a: "Keep your application reference number. The Admissions Office contacts you by phone or email with the decision and next steps." },
         { q: "Are classes taught in English or Somali?", a: "Language of instruction can vary by program. Please check with the Admissions Office or the relevant faculty." },
-        { q: "How do I access online learning after I enroll?", a: "Enrolled students receive access to the PPC student portal and online learning platform. You can find the links on the Student Services page." },
+        { q: "How do I access online learning after I enroll?", a: "When you are registered you receive a PPC student portal account. There you find your courses, lessons, assignments, exams, results, attendance and fees." },
         { q: "Who can I contact with questions?", a: "Contact the Admissions Office using the contact form on this website. We are happy to help." },
       ],
     },
@@ -616,12 +617,12 @@ const en = {
     hero: {
       eyebrow: "Students",
       title: "Student services",
-      text: "Quick access to the PPC academic platform: your student portal, account login and online learning.",
+      text: "Quick access to the PPC student portal: your courses, results, attendance, fees and certificates in one place.",
     },
     items: {
-      portal: { title: "Student Portal", text: "View your academic records, registration and student information." },
-      login: { title: "Login", text: "Sign in to your PPC student account with your existing credentials." },
-      lms: { title: "Online Learning", text: "Open your courses, learning materials, assignments and announcements." },
+      portal: { title: "Student Portal", text: "See your program, results, attendance, invoices and payments, and download your certificates." },
+      login: { title: "Login", text: "Sign in with the email and password the college gave you. Accounts are issued by PPC." },
+      lms: { title: "Online Learning", text: "Open your courses and lessons, submit assignments, sit exams and join live classes." },
     },
     open: "Open",
     notConnected: "This link will be activated once the website is connected to the PPC academic platform.",

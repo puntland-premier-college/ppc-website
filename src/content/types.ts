@@ -3,8 +3,8 @@ import type { Locale } from "@/i18n/config";
 /** A string available in every supported language. */
 export type LocalizedText = Record<Locale, string>;
 
-export type DegreeLevel = "certificate" | "diploma" | "bachelor" | "master";
-export const degreeLevels: DegreeLevel[] = ["certificate", "diploma", "bachelor", "master"];
+export type DegreeLevel = "short_course" | "certificate" | "diploma" | "bachelor" | "master";
+export const degreeLevels: DegreeLevel[] = ["short_course", "certificate", "diploma", "bachelor", "master"];
 
 export type CourseYear = 1 | 2 | 3 | 4;
 
@@ -32,6 +32,8 @@ export interface Program {
   level: DegreeLevel;
   /** Only set when the official duration is known. */
   durationYears?: number;
+  /** Duration as written by the college when it is not whole years (e.g. "3 months"). */
+  durationText?: string;
   description: LocalizedText;
   /** Program-specific admission notes. Omit when not officially published. */
   admissionInfo?: LocalizedText;

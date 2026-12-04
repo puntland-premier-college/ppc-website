@@ -7,6 +7,7 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 import { platformLink } from "@/lib/links";
 import { Container } from "@/components/ui/container";
 import { LanguageSwitcher } from "./language-switcher";
+import { hasNews } from "@/content/news";
 import { CopyrightYear } from "./copyright-year";
 
 export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -50,7 +51,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
       title: f.college,
       links: [
         { label: n.about, href: h("/about") },
-        { label: n.news, href: h("/news") },
+        ...(hasNews ? [{ label: n.news, href: h("/news") }] : []),
         { label: n.contact, href: h("/contact") },
       ],
     },

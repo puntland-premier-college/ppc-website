@@ -46,7 +46,7 @@ const so: Dictionary = {
     academicsMenu: {
       faculties: "Kulliyadahayaga iyo waxa ay baraan",
       departments: "Waaxyaha oo loo kala qaybiyay kulliyad",
-      programs: "Raadi shahaadooyin, dibloomooyin iyo degrees",
+      programs: "Raadi koorsooyin gaaban, dibloomooyin iyo shahaadooyin",
       courses: "Baadh liiska koorsooyinka",
     },
   },
@@ -96,6 +96,7 @@ const so: Dictionary = {
     publishedOn: "La daabacay",
     externalNotConfigured: "Xiriirka weli lama xidhin",
     levels: {
+      short_course: "Koorso gaaban",
       certificate: "Shahaado",
       diploma: "Dibloma",
       bachelor: "Shahaadada Koowaad (Bachelor)",
@@ -149,7 +150,7 @@ const so: Dictionary = {
     programs: {
       eyebrow: "Barnaamijyo la soo xulay",
       title: "Barnaamijyo albaabbo furaya",
-      text: "Laga bilaabo shahaadooyinka ilaa shahaadada koowaad, hel barnaamij la jaanqaadaya hadafyadaada.",
+      text: "Laga bilaabo koorsooyinka xirfadeed ee gaaban iyo dibloomada laba sano ilaa shahaadada koowaad ee afar sano, hel barnaamij la jaanqaadaya hadafyadaada.",
     },
     why: {
       eyebrow: "Maxaad u dooranaysaa PPC",
@@ -159,7 +160,7 @@ const so: Dictionary = {
         { title: "Macallimiin dadaal badan", text: "Macallimiin garanaya ardaydooda, dejiya heerar sare, kana caawiya arday kasta inuu gaaro." },
         { title: "Waxbarasho xarunta iyo onlaynka", text: "Waxbarashada fasalka waxaa dhammaystira madal dijitaal ah oo loogu talagalay agabka, hawlaha iyo xiriirka." },
         { title: "Bulsho taageerta", text: "La-talin waxbarasho iyo adeegyo ardayda oo kaa caawiya inaad degto, waddada ku sii jirto, guulna gaarto." },
-        { title: "Waddooyin cad", text: "Waddooyinka shahaadada, dibloomada iyo degree-ga oo kuu oggolaanaya inaad ka bilowdo meesha aad joogto oo aad sii horumarto." },
+        { title: "Waddooyin cad", text: "Waddooyinka koorsooyinka gaaban, dibloomada iyo shahaadada koowaad oo kuu oggolaanaya inaad ka bilowdo meesha aad joogto oo aad sii horumarto." },
         { title: "Waxbarasho qiyam ku dhisan", text: "Deegaan ku salaysan daacadnimo, ixtiraam iyo u adeegidda bulshada." },
       ],
     },
@@ -193,7 +194,7 @@ const so: Dictionary = {
   about: {
     meta: {
       title: "Ku Saabsan PPC",
-      description: "Wax ka baro Puntland Premier College: aragtideena, hadafkeena, qiyamkeena aasaasiga ah, falsafadda waxbarasho iyo hoggaanka.",
+      description: "Wax ka baro Puntland Premier College: aragtideena, hadafkeena, qiyamkeena aasaasiga ah iyo falsafadda waxbarasho.",
     },
     hero: {
       eyebrow: "Ku Saabsan PPC",
@@ -288,7 +289,7 @@ const so: Dictionary = {
     hero: {
       eyebrow: "Waxbarashada",
       title: "Barnaamijyada waxbarashada",
-      text: "Raadi shahaadooyin, dibloomooyin iyo degrees, oo ku shaandhee kulliyad, waax ama heer si aad u hesho barnaamijka kugu habboon.",
+      text: "Raadi koorsooyin gaaban, dibloomooyin iyo shahaadooyinka koowaad, oo ku shaandhee kulliyad, waax ama heer si aad u hesho barnaamijka kugu habboon.",
     },
     searchPlaceholder: "Ku raadi magaca barnaamijka, koodhka ama eray muhiim ah",
     allFaculties: "Dhammaan kulliyadaha",
@@ -299,9 +300,9 @@ const so: Dictionary = {
       keyFacts: "Xaqiiqooyinka muhiimka ah",
       admission: "Macluumaadka diiwaangelinta",
       admissionGeneric:
-        "Shuruudaha diiwaangelinta barnaamijkan waxaa daabici doona Xafiiska Diiwaangelinta. Fadlan eeg bogga Diiwaangelinta si aad u ogaato habka codsiga, ama la xiriir Xafiiska Diiwaangelinta si laguu hago.",
+        "Online ku codso qiyaastii 15 daqiiqo adigoo wata shahaadada dugsiga sare, natiijada (transcript), aqoonsiga iyo sawir baasaboor. Eeg bogga Diiwaangelinta si aad u ogaato tallaabooyinka, ama la xiriir Xafiiska Diiwaangelinta.",
       courses: "Koorsooyinka barnaamijkan",
-      noCourses: "Liiska koorsooyinka barnaamijkan dhowaan ayaa la daabici doonaa.",
+      noCourses: "Liiska koorsooyinka barnaamijkan waa la diyaarinayaa. La xiriir Xafiiska Diiwaangelinta si aad faahfaahin u hesho.",
       relatedPrograms: "Barnaamijyo la xiriira",
       applyTitle: "Ma xiisaynaysaa barnaamijkan?",
       applyText: "Dib u eeg habka diiwaangelinta oo bilow codsigaaga.",
@@ -342,8 +343,8 @@ const so: Dictionary = {
       title: "Hababka codsiga",
       online: {
         title: "Ku codso onlayn",
-        text: "Codsigaaga ku gudbi nidaamka codsiga onlaynka ee PPC.",
-        notConnected: "Xiriirka codsiga onlaynka halkan ayuu ka muuqan doonaa marka nidaamka codsiga PPC lagu xiro website-kan.",
+        text: "Buuxi foomka codsiga online-ka ah, soo geli dukumentiyadaada oo isla markiiba hel lambarka tixraaca codsigaaga.",
+        notConnected: "Codsiyada online-ka hadda ma furna. Fadlan si toos ah u codso ama la xiriir Xafiiska Diiwaangelinta.",
       },
       inPerson: {
         title: "Si toos ah u codso",
@@ -353,34 +354,35 @@ const so: Dictionary = {
     requirements: {
       eyebrow: "Shuruudaha diiwaangelinta",
       title: "Waxa aad u baahan doonto",
-      text: "Shuruudaha rasmiga ah ee diiwaangelinta waxaa dejisa kulliyadda waxayna ku kala duwanaan karaan barnaamijka. Liiska hoose wuxuu muujinayaa noocyada dukumiintiyada inta badan la weydiisto; shuruudaha la xaqiijiyay waxaa halkan ku daabici doona Xafiiska Diiwaangelinta.",
+      text: "Kuwani waa dukumentiyada codsi kasta u baahan yahay. Waxaad u soo gelinaysaa sawirro ama iskaan cad (PDF, JPG ama PNG) foomka online-ka, ama keen Xafiiska Diiwaangelinta.",
       items: [
-        { title: "Diiwaanka waxbarashada", text: "Shahaadada dugsiga sare iyo natiijooyinka, ama shahaado u dhiganta." },
-        { title: "Aqoonsiga", text: "Aqoonsi sax ah iyo sawirro baasaboor oo dhowaan la qaaday." },
-        { title: "Shuruudaha gaarka ah ee barnaamijka", text: "Barnaamijyada qaarkood waxay yeelan karaan shuruudo maaddo ama gelitaan oo dheeraad ah." },
-        { title: "Foomka codsiga", text: "Foom codsi oo la buuxiyay oo leh faahfaahin shakhsi iyo xiriir oo sax ah." },
+        { title: "Shahaadada dugsiga sare", text: "Shahaadada dugsiga sare, ama shahaado u dhiganta." },
+        { title: "Natiijada waxbarashada", text: "Natiijada (transcript) ee dugsigii aad ugu dambeysay." },
+        { title: "Aqoonsi iyo sawir", text: "Kaarka aqoonsiga ama baasaboorka, iyo sawir baasaboor oo dhowaan la qaaday." },
+        { title: "Dukumentiyada wareegga", text: "Ardayda wareegaysa oo keliya: diiwaanka machadkii hore." },
       ],
-      notice: "Shuruudaha rasmiga ah, khidmadaha iyo waqtiyada kama-dambaysta ah weli laguma daabicin website-kan. Fadlan dhammaan faahfaahinta ka xaqiiji Xafiiska Diiwaangelinta ka hor intaadan codsan.",
+      notice: "Wixii ku saabsan khidmadaha iyo taariikhaha bilowga, fadlan la xiriir Xafiiska Diiwaangelinta.",
     },
     steps: {
       eyebrow: "Tallaabooyinka codsiga",
       title: "Laga bilaabo codsiga ilaa is-qorista",
       items: [
-        { title: "Dooro barnaamijkaaga", text: "Baadh liiska barnaamijyada oo dooro barnaamijka ku habboon hadafyadaada." },
-        { title: "Diyaari dukumiintiyadaada", text: "Soo ururi diiwaankaaga waxbarasho, aqoonsigaaga iyo dukumiinti kasta oo barnaamijku u gaar yahay." },
-        { title: "Gudbi codsigaaga", text: "Ku codso onlayn ama Xafiiska Diiwaangelinta, kaydsona nuqul codsigaaga ah." },
-        { title: "Hel go'aankaaga", text: "Xafiiska Diiwaangelintu wuxuu dib u eegi doonaa codsigaaga wuxuuna kugula soo xiriiri doonaa tallaabooyinka xiga iyo is-qorista." },
+        { title: "Dooro barnaamijkaaga", text: "Baadh liiska barnaamijyada oo dooro koorsada gaaban, dibloomada ama shahaadada koowaad ee ku habboon hadafyadaada." },
+        { title: "Diyaari dukumentiyadaada", text: "Diyaarso shahaadadaada, natiijadaada, aqoonsigaaga iyo sawir baasaboor, sawirro ama iskaan ahaan." },
+        { title: "Online ku codso", text: "Buuxi foomka online-ka oo soo geli dukumentiyadaada. Waxaad helaysaa lambarka tixraaca codsiga." },
+        { title: "Hel go'aankaaga", text: "Xafiiska Diiwaangelintu wuxuu dib u eegayaa codsigaaga oo kula soo xiriirayaa. Ardayda la aqbalo waa la diiwaangeliyaa oo waxay helaan akoonka portal-ka ardayga." },
       ],
     },
     faq: {
       eyebrow: "Su'aalaha",
       title: "Su'aalaha inta badan la is weydiiyo",
       items: [
-        { q: "Goorma ayaan codsan karaa?", a: "Xilliyada codsiga iyo waqtiyada kama-dambaysta ah waxaa ku dhawaaqa Xafiiska Diiwaangelinta. Waxaa lagu daabici doonaa website-kan iyo qaybta Wararka marka la xaqiijiyo." },
-        { q: "Immisa ayay yihiin khidmadaha waxbarashadu?", a: "Macluumaadka rasmiga ah ee khidmadaha weli laguma daabicin website-kan. Fadlan la xiriir Xafiiska Diiwaangelinta si aad u ogaato khidmadaha hadda jira." },
-        { q: "Ma u codsan karaa wax ka badan hal barnaamij?", a: "Fadlan la xiriir Xafiiska Diiwaangelinta si aad u xaqiijiso inaad codsigaaga ku qori karto wax ka badan hal doorasho barnaamij." },
+        { q: "Goorma ayaan codsan karaa?", a: "Codsigaaga online-ka waad dirin kartaa wakhti kasta. Xafiiska Diiwaangelinta ayaa kuu sheegaya xilliga iyo taariikhda bilowga barnaamijkaaga." },
+        { q: "Immisa ayay yihiin khidmadaha waxbarashadu?", a: "Fadlan la xiriir Xafiiska Diiwaangelinta si aad u ogaato khidmadaha hadda jira. Markaad is-qorto, biilashaada iyo lacag-bixintaadu waxay ka muuqdaan portal-ka ardayga." },
+        { q: "Ma u codsan karaa wax ka badan hal barnaamij?", a: "Codsi kasta oo online ah waa hal barnaamij. La xiriir Xafiiska Diiwaangelinta haddii aadan hubin barnaamijka aad dooranayso." },
+        { q: "Sideen ku ogaanayaa go'aanka?", a: "Kaydso lambarka tixraaca codsigaaga. Xafiiska Diiwaangelinta ayaa kugula soo xiriiraya taleefan ama iimayl go'aanka iyo tallaabooyinka xiga." },
         { q: "Fasallada ma lagu dhigaa af-Ingiriisi mise af-Soomaali?", a: "Luqadda waxbarashadu way ku kala duwanaan kartaa barnaamijka. Fadlan ka hubi Xafiiska Diiwaangelinta ama kulliyadda khuseysa." },
-        { q: "Sideen u galaa waxbarashada onlaynka kadib markaan is-qoro?", a: "Ardayda is-qortay waxay helaan galitaanka bogga ardayda PPC iyo madasha waxbarashada onlaynka. Xiriirada waxaad ka heli kartaa bogga Adeegyada Ardayda." },
+        { q: "Sideen u galaa waxbarashada onlaynka kadib markaan is-qoro?", a: "Markaad diiwaangashan tahay waxaad helaysaa akoonka portal-ka ardayga PPC. Halkaas waxaad ka heleysaa koorsooyinkaaga, casharrada, hawlaha, imtixaannada, natiijooyinka, imaanshaha iyo khidmadaha." },
         { q: "Yaan la xiriiri karaa haddii aan su'aalo qabo?", a: "La xiriir Xafiiska Diiwaangelinta adigoo isticmaalaya foomka xiriirka ee website-kan. Waan ku faraxsanahay inaan ku caawinno." },
       ],
     },
@@ -619,9 +621,9 @@ const so: Dictionary = {
       text: "Helitaan degdeg ah oo madasha waxbarashada PPC: bogga ardaygaaga, galitaanka akoonka iyo waxbarashada onlaynka.",
     },
     items: {
-      portal: { title: "Bogga Ardayda", text: "Eeg diiwaankaaga waxbarasho, is-diiwaangelinta iyo macluumaadka ardayga." },
-      login: { title: "Gal", text: "Gal akoonkaaga ardayga PPC adigoo isticmaalaya aqoonsigaaga jira." },
-      lms: { title: "Waxbarashada Onlaynka", text: "Fur koorsooyinkaaga, agabka waxbarashada, hawlaha iyo ogeysiisyada." },
+      portal: { title: "Bogga Ardayda", text: "Eeg barnaamijkaaga, natiijooyinka, imaanshaha, biilasha iyo lacag-bixinta, oo soo deji shahaadooyinkaaga." },
+      login: { title: "Gal", text: "Ku gal iimaylka iyo furaha sirta ah ee kulliyaddu ku siisay. Akoonnada waxaa bixisa PPC." },
+      lms: { title: "Waxbarashada Onlaynka", text: "Fur koorsooyinkaaga iyo casharrada, dir hawlaha, gal imtixaannada oo ku biir fasallada tooska ah." },
     },
     open: "Fur",
     notConnected: "Xiriirkan waa la hawlgelin doonaa marka website-ka lagu xiro madasha waxbarashada PPC.",

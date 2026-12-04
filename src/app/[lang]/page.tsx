@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { FacultyCardsSkeleton, ProgramCardsSkeleton } from "@/components/ui/skeletons";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
@@ -16,12 +18,12 @@ import {
   UserRound,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { newsArticles } from "@/content/news";
+import { getNews } from "@/content/news";
 import { departmentsOfFaculty, getCatalog } from "@/lib/academics";
 import { platformLink } from "@/lib/links";
 import { pageMetadata } from "@/lib/seo";
 import { toProgramView } from "@/lib/views";
-import { hasLocale, href } from "@/i18n/config";
+import { hasLocale, href , type Locale } from "@/i18n/config";
 import { plural, tx } from "@/i18n/format";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Container } from "@/components/ui/container";
@@ -47,11 +49,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   if (!hasLocale(lang)) notFound();
   const dict = getDictionary(lang);
   const h = dict.home;
-  const catalog = await getCatalog();
-
-  const featured = catalog.programs.filter((p) => p.featured).slice(0, 6);
-  const programs = (featured.length ? featured : catalog.programs.slice(0, 6)).map((p) => toProgramView(catalog, p, lang, dict));
-  const news = [...newsArticles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  const news = getNews().slice(0, 3);
   const apply = platformLink("apply", lang);
   const portal = platformLink("portal", lang);
   const lms = platformLink("lms", lang);
@@ -152,7 +150,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
           <div className="reveal relative lg:col-span-6">
             <div className="relative aspect-[4/3] overflow-hidden lg:ml-10">
-              <Image src="/images/classroom.jpg" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <Image src="/images/about-students.webp" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
             <ul className="relative mt-6 grid grid-cols-1 gap-px border-t-4 border-orange-500 bg-line sm:grid-cols-3 lg:-mt-16 lg:mr-10 lg:shadow-xl">
               {h.intro.commitments.map((c) => (
@@ -175,23 +173,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               {h.faculties.cta}
             </ButtonLink>
           </div>
-          <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {catalog.faculties.map((f, i) => {
-              const count = departmentsOfFaculty(catalog, f.slug).length;
-              return (
-                <li key={f.slug} className="reveal">
-                  <FacultyCard
-                    index={i}
-                    name={tx(f.name, lang)}
-                    description={tx(f.description, lang)}
-                    image={f.image}
-                    href={href(lang, `/faculties/${f.slug}`)}
-                    meta={plural(count, dict.common.departmentOne, dict.common.departmentsCount)}
-                  />
-                </li>
-              );
-            })}
-          </ul>
+          <Suspense fallback={<FacultyCardsSkeleton />}>
+            <HomeFaculties lang={lang} />
+          </Suspense>
         </Container>
       </section>
 
@@ -204,13 +188,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               {dict.common.viewAllPrograms}
             </ButtonLink>
           </div>
-          <ul className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {programs.map((p) => (
-              <li key={p.slug} className="reveal">
-                <ProgramCard program={p} labels={{ code: dict.common.code, viewProgram: dict.common.viewProgram, duration: dict.common.duration }} />
-              </li>
-            ))}
-          </ul>
+          <Suspense fallback={<ProgramCardsSkeleton />}>
+            <HomePrograms lang={lang} />
+          </Suspense>
         </Container>
       </section>
 
@@ -244,9 +224,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <SectionHeading id="life-title" eyebrow={h.life.eyebrow} title={h.life.title} text={h.life.text} />
           <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:grid-rows-2">
             {[
-              { img: "/images/study-group.jpg", cls: "lg:col-span-7 lg:row-span-2", aspect: "aspect-[4/3] lg:aspect-auto lg:h-full" },
-              { img: "/images/library.jpg", cls: "lg:col-span-5", aspect: "aspect-[4/3] lg:aspect-[16/9]" },
-              { img: "/images/focused-study.jpg", cls: "lg:col-span-5", aspect: "aspect-[4/3] lg:aspect-[16/9]" },
+              { img: "/images/life-collaborative.webp", cls: "lg:col-span-7 lg:row-span-2", aspect: "aspect-[4/3] lg:aspect-auto lg:h-full" },
+              { img: "/images/life-library.webp", cls: "lg:col-span-5", aspect: "aspect-[4/3] lg:aspect-[16/9]" },
+              { img: "/images/life-online.webp", cls: "lg:col-span-5", aspect: "aspect-[4/3] lg:aspect-[16/9]" },
             ].map((tile, i) => {
               const item = h.life.items[i];
               return (
@@ -297,6 +277,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* ---------------------------------------------------------------- News */}
+      {news.length > 0 ? (
       <section aria-labelledby="news-title" className="py-20 sm:py-28">
         <Container>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -314,6 +295,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </ul>
         </Container>
       </section>
+      ) : null}
 
       {/* ----------------------------------------------------------- Final CTA */}
       <section aria-labelledby="cta-title" className="relative isolate overflow-hidden bg-navy-950 text-white">
@@ -339,3 +321,44 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   );
 }
 
+/** Faculty cards from the platform; streams in behind a skeleton. */
+async function HomeFaculties({ lang }: { lang: Locale }) {
+  const dict = getDictionary(lang);
+  const catalog = await getCatalog();
+  return (
+        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {catalog.faculties.map((f, i) => {
+            const count = departmentsOfFaculty(catalog, f.slug).length;
+            return (
+              <li key={f.slug} className="reveal">
+                <FacultyCard
+                  index={i}
+                  name={tx(f.name, lang)}
+                  description={tx(f.description, lang)}
+                  image={f.image}
+                  href={href(lang, `/faculties/${f.slug}`)}
+                  meta={plural(count, dict.common.departmentOne, dict.common.departmentsCount)}
+                />
+              </li>
+            );
+          })}
+        </ul>
+  );
+}
+
+/** Featured programs from the platform; streams in behind a skeleton. */
+async function HomePrograms({ lang }: { lang: Locale }) {
+  const dict = getDictionary(lang);
+  const catalog = await getCatalog();
+  const featured = catalog.programs.filter((p) => p.featured).slice(0, 6);
+  const programs = (featured.length ? featured : catalog.programs.slice(0, 6)).map((p) => toProgramView(catalog, p, lang, dict));
+  return (
+        <ul className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {programs.map((p) => (
+            <li key={p.slug} className="reveal">
+              <ProgramCard program={p} labels={{ code: dict.common.code, viewProgram: dict.common.viewProgram, duration: dict.common.duration }} />
+            </li>
+          ))}
+        </ul>
+  );
+}

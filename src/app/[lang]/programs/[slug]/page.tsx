@@ -15,6 +15,8 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { Placeholder } from "@/components/ui/notices";
 import { ProgramCard } from "@/components/academics/program-card";
 
+import { Suspense } from "react";
+import { DetailPageSkeleton } from "@/components/ui/skeletons";
 export async function generateStaticParams() {
   const catalog = await getCatalog();
   return locales.flatMap((lang) => catalog.programs.map((p) => ({ lang, slug: p.slug })));
@@ -36,7 +38,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/programs/[
   });
 }
 
-export default async function ProgramPage({ params }: PageProps<"/[lang]/programs/[slug]">) {
+async function ProgramDetail({ params }: { params: PageProps<"/[lang]/programs/[slug]">["params"] }) {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
   const catalog = await getCatalog();
@@ -182,5 +184,14 @@ export default async function ProgramPage({ params }: PageProps<"/[lang]/program
         </section>
       ) : null}
     </>
+  );
+}
+
+/** The header and body come from the database, so the whole page streams behind a skeleton. */
+export default function ProgramPage({ params }: PageProps<"/[lang]/programs/[slug]">) {
+  return (
+    <Suspense fallback={<DetailPageSkeleton />}>
+      <ProgramDetail params={params} />
+    </Suspense>
   );
 }

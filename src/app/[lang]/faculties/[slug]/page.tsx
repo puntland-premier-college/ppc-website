@@ -10,6 +10,8 @@ import { PageHero } from "@/components/ui/page-hero";
 import { ButtonLink } from "@/components/ui/button";
 import { ProgramCard } from "@/components/academics/program-card";
 
+import { Suspense } from "react";
+import { DetailPageSkeleton } from "@/components/ui/skeletons";
 export async function generateStaticParams() {
   const catalog = await getCatalog();
   return locales.flatMap((lang) => catalog.faculties.map((f) => ({ lang, slug: f.slug })));
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/faculties/
   });
 }
 
-export default async function FacultyPage({ params }: PageProps<"/[lang]/faculties/[slug]">) {
+async function FacultyDetail({ params }: { params: PageProps<"/[lang]/faculties/[slug]">["params"] }) {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
   const catalog = await getCatalog();
@@ -102,5 +104,14 @@ export default async function FacultyPage({ params }: PageProps<"/[lang]/faculti
         </Container>
       </section>
     </>
+  );
+}
+
+/** The header and body come from the database, so the whole page streams behind a skeleton. */
+export default function FacultyPage({ params }: PageProps<"/[lang]/faculties/[slug]">) {
+  return (
+    <Suspense fallback={<DetailPageSkeleton />}>
+      <FacultyDetail params={params} />
+    </Suspense>
   );
 }

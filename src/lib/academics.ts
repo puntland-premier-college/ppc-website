@@ -1,47 +1,39 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { sampleCatalog } from "@/content/sample-academics";
-import type {
-  AcademicCatalog,
-  Course,
-  CourseYear,
-  DegreeLevel,
-  Department,
-  Faculty,
-  LocalizedText,
-  Program,
-} from "@/content/types";
+import type { AcademicCatalog, Course, CourseYear, DegreeLevel, Department, Faculty, Program } from "@/content/types";
 
 /**
  * Academic data access.
  *
  * The site reads all faculty / department / program / course data through
- * `getCatalog()`. By default it serves the clearly labelled SAMPLE catalog.
+ * `getCatalog()`. When NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY
+ * point at the PPC platform, the official catalog is read from the platform's
+ * public `public_academic_catalog()` function (active records only, anon key).
  *
- * To serve official data from the existing PPC Supabase project, set:
- *   PPC_ACADEMICS_SOURCE=supabase
- *   NEXT_PUBLIC_SUPABASE_URL=...
- *   NEXT_PUBLIC_SUPABASE_ANON_KEY=...      (public anon key, read via RLS)
- *
- * Only the public anon key is used, and only on the server. Never use the
- * service-role key here. The column mapping lives in the `map*` functions
- * below; adjust them to match the real schema (see docs/INTEGRATION.md).
- * If the remote source fails, the site falls back to the sample catalog
- * and keeps the "Sample data" notices visible.
+ * The sample catalog is used only in local development when the platform is not
+ * configured. In production the site never shows sample academic data: if the
+ * platform cannot be reached, the catalog is empty and the pages say so.
  */
 export async function getCatalog(): Promise<AcademicCatalog> {
   "use cache";
   cacheLife("hours");
   cacheTag("academics");
 
-  if (process.env.PPC_ACADEMICS_SOURCE === "supabase") {
+  const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  if (configured) {
     try {
-      return await loadFromSupabase();
+      return await loadFromPlatform();
     } catch (error) {
-      console.error("[academics] Supabase load failed, serving sample catalog:", error);
+      console.error("[academics] platform catalog could not be loaded:", error);
+      return emptyCatalog();
     }
   }
-  return sampleCatalog;
+  return process.env.NODE_ENV === "production" ? emptyCatalog() : sampleCatalog;
+}
+
+function emptyCatalog(): AcademicCatalog {
+  return { faculties: [], departments: [], programs: [], courses: [], isSample: false, source: "supabase" };
 }
 
 // ---------------------------------------------------------------------------
@@ -73,111 +65,115 @@ export function coursesOfProgram(c: AcademicCatalog, programSlug: string) {
 }
 
 // ---------------------------------------------------------------------------
-// Optional Supabase source (PostgREST over fetch; no extra dependency)
+// PPC platform source (PostgREST RPC over fetch; no extra dependency)
 // ---------------------------------------------------------------------------
 
 type Row = Record<string, unknown>;
 
-async function loadFromSupabase(): Promise<AcademicCatalog> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) throw new Error("Supabase URL or anon key is not configured");
+interface PlatformCatalog {
+  faculties: Row[];
+  departments: Row[];
+  programs: Row[];
+  courses: Row[];
+}
 
-  const get = async (table: string, select = "*"): Promise<Row[]> => {
-    const res = await fetch(`${url}/rest/v1/${table}?select=${encodeURIComponent(select)}`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` },
-    });
-    if (!res.ok) throw new Error(`${table}: HTTP ${res.status}`);
-    return (await res.json()) as Row[];
-  };
+async function loadFromPlatform(): Promise<AcademicCatalog> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/$/, "");
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+  const res = await fetch(`${url}/rest/v1/rpc/public_academic_catalog`, {
+    method: "POST",
+    headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: "{}",
+  });
+  if (!res.ok) throw new Error(`public_academic_catalog: HTTP ${res.status}`);
+  const data = (await res.json()) as PlatformCatalog;
 
-  const [fRows, dRows, pRows, cRows, pcRows] = await Promise.all([
-    get("faculties"),
-    get("departments"),
-    get("programs"),
-    get("courses"),
-    get("program_courses").catch(() => [] as Row[]),
-  ]);
+  const slug = (code: unknown) => String(code ?? "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const facultyById = new Map(data.faculties.map((r) => [String(r.id), r]));
+  const deptById = new Map(data.departments.map((r) => [String(r.id), r]));
+  const programById = new Map(data.programs.map((r) => [String(r.id), r]));
 
-  const facultySlugById = new Map(fRows.map((r) => [String(r.id), String(r.slug)]));
-  const deptById = new Map(dRows.map((r) => [String(r.id), r]));
-  const programSlugById = new Map(pRows.map((r) => [String(r.id), String(r.slug)]));
-
-  const faculties: Faculty[] = fRows.map((r) => ({
-    slug: String(r.slug),
-    name: text(r, "name"),
-    description: text(r, "description"),
-    image: str(r.image_url) ?? "/images/lecture.jpg",
+  const faculties: Faculty[] = data.faculties.map((r) => ({
+    slug: slug(r.code),
+    name: same(r.name),
+    description: same(r.description),
+    image: imageFor(`${r.code} ${r.name}`, "/images/lecture-hall.jpg"),
   }));
 
-  const departments: Department[] = dRows.map((r) => ({
-    slug: String(r.slug),
-    facultySlug: facultySlugById.get(String(r.faculty_id)) ?? "",
-    name: text(r, "name"),
-    description: text(r, "description"),
-    image: str(r.image_url) ?? "/images/classroom.jpg",
+  const departments: Department[] = data.departments.map((r) => ({
+    slug: slug(r.code),
+    facultySlug: slug(facultyById.get(String(r.faculty_id))?.code),
+    name: same(r.name),
+    description: same(r.description),
+    image: imageFor(`${r.code} ${r.name}`, "/images/classroom.jpg"),
   }));
 
-  const programs: Program[] = pRows.map((r) => {
+  const programs: Program[] = data.programs.map((r) => {
     const dept = deptById.get(String(r.department_id));
-    const admission = str(r.admission_info);
+    const duration = String(r.duration ?? "").trim();
+    const years = /year/i.test(duration) ? Number.parseInt(duration, 10) : NaN;
     return {
-      slug: String(r.slug),
+      slug: slug(r.code),
       code: String(r.code ?? ""),
-      name: text(r, "name"),
-      departmentSlug: dept ? String(dept.slug) : "",
-      facultySlug: dept ? facultySlugById.get(String(dept.faculty_id)) ?? "" : "",
-      level: toLevel(r.level),
-      durationYears: typeof r.duration_years === "number" ? r.duration_years : undefined,
-      description: text(r, "description"),
-      admissionInfo: admission ? text(r, "admission_info") : undefined,
-      featured: Boolean(r.is_featured),
+      name: same(r.name),
+      departmentSlug: slug(dept?.code),
+      facultySlug: slug(facultyById.get(String(dept?.faculty_id))?.code),
+      level: toLevel(r.program_type),
+      durationYears: Number.isFinite(years) && years > 0 ? years : undefined,
+      durationText: duration && !(Number.isFinite(years) && years > 0) ? duration : undefined,
+      description: same(r.description),
+      // Bachelor's programs lead the home page.
+      featured: r.program_type === "bachelor",
     };
   });
 
-  const programsByCourse = new Map<string, string[]>();
-  for (const pc of pcRows) {
-    const list = programsByCourse.get(String(pc.course_id)) ?? [];
-    const slug = programSlugById.get(String(pc.program_id));
-    if (slug) list.push(slug);
-    programsByCourse.set(String(pc.course_id), list);
-  }
-
-  const courses: Course[] = cRows.map((r) => {
-    const dept = deptById.get(String(r.department_id));
+  const courses: Course[] = data.courses.map((r) => {
+    const programIds = Array.isArray(r.program_ids) ? (r.program_ids as unknown[]).map(String) : [];
+    const firstProgram = programIds.map((id) => programById.get(id)).find(Boolean);
+    const dept = firstProgram ? deptById.get(String(firstProgram.department_id)) : undefined;
     return {
       code: String(r.code ?? ""),
-      title: text(r, "title"),
-      description: text(r, "description"),
-      year: toYear(r.year_level),
-      creditHours: typeof r.credit_hours === "number" ? r.credit_hours : undefined,
-      departmentSlug: dept ? String(dept.slug) : "",
-      programSlugs: programsByCourse.get(String(r.id)) ?? [],
+      title: same(r.title),
+      description: same(r.description),
+      year: toYear(r.level),
+      creditHours: typeof r.credits === "number" && r.credits > 0 ? r.credits : undefined,
+      departmentSlug: slug(dept?.code),
+      programSlugs: programIds.map((id) => slug(programById.get(id)?.code)).filter(Boolean),
     };
   });
 
   return { faculties, departments, programs, courses, isSample: false, source: "supabase" };
 }
 
-function str(v: unknown): string | null {
-  return typeof v === "string" && v.trim() !== "" ? v : null;
+/** The platform stores one language; Somali pages show the same text until translated. */
+function same(v: unknown) {
+  const s = typeof v === "string" ? v.trim() : "";
+  return { en: s, so: s };
 }
 
-/** Reads `<field>` (English) and `<field>_so` (Somali, falls back to English). */
-function text(r: Row, field: string): LocalizedText {
-  const en = str(r[field]) ?? "";
-  return { en, so: str(r[`${field}_so`]) ?? en };
+/** Pick a suitable stock photo from the subject name. */
+function imageFor(text: string, fallback: string): string {
+  const t = text.toLowerCase();
+  if (/comput|information|it\b|technolog|software/.test(t)) return "/images/computing.jpg";
+  if (/system|data|network/.test(t)) return "/images/technology.jpg";
+  if (/account|financ|econom/.test(t)) return "/images/writing.jpg";
+  if (/business|manag|admin|market/.test(t)) return "/images/seminar.jpg";
+  if (/health|nurs|medic/.test(t)) return "/images/health.jpg";
+  if (/educat|teach/.test(t)) return "/images/lecture.jpg";
+  return fallback;
 }
 
 function toLevel(v: unknown): DegreeLevel {
   const s = String(v ?? "").toLowerCase();
-  if (s.startsWith("cert")) return "certificate";
   if (s.startsWith("dip")) return "diploma";
-  if (s.startsWith("mast") || s.startsWith("msc") || s.startsWith("ma")) return "master";
+  if (s.startsWith("short")) return "short_course";
+  if (s.startsWith("cert")) return "certificate";
+  if (s.startsWith("mast")) return "master";
   return "bachelor";
 }
 
+/** "year_2" → 2 */
 function toYear(v: unknown): CourseYear {
-  const n = Number(v);
+  const n = Number(String(v ?? "").replace(/\D/g, ""));
   return n >= 1 && n <= 4 ? (Math.round(n) as CourseYear) : 1;
 }

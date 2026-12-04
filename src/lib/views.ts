@@ -49,7 +49,7 @@ export function toProgramView(c: AcademicCatalog, p: Program, locale: Locale, di
     departmentName: dept ? tx(dept.name, locale) : "",
     level: p.level,
     levelLabel: dict.common.levels[p.level],
-    durationLabel: p.durationYears ? fmt(dict.common.years, { count: p.durationYears }) : null,
+    durationLabel: p.durationYears ? fmt(dict.common.years, { count: p.durationYears }) : (p.durationText ?? null),
     href: href(locale, `/programs/${p.slug}`),
     image: dept?.image ?? faculty?.image ?? "/images/lecture.jpg",
   };

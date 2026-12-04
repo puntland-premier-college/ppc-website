@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getNews } from "@/content/news";
+import { getNews, hasNews } from "@/content/news";
 import { pageMetadata } from "@/lib/seo";
 import { hasLocale, href } from "@/i18n/config";
 import { formatDate, tx } from "@/i18n/format";
@@ -18,9 +18,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/news">) {
   return pageMetadata({ locale: lang, path: "/news", title: m.title, description: m.description });
 }
 
+// News is hidden until real articles exist, so this page is a 404; skip instant validation.
+export const instant = false;
+
 export default async function NewsPage({ params }: PageProps<"/[lang]/news">) {
   const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
+  if (!hasLocale(lang) || !hasNews) notFound();
   const dict = getDictionary(lang);
   const t = dict.news;
   const [lead, ...rest] = getNews();

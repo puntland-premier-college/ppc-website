@@ -9,6 +9,7 @@ import { buttonClasses } from "@/components/ui/button";
 import { LanguageSwitcher } from "./language-switcher";
 import { MainNav } from "./main-nav";
 import { MobileNav } from "./mobile-nav";
+import { hasNews } from "@/content/news";
 import type { ExternalNavItem, NavItem } from "./nav-types";
 
 export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -26,7 +27,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
       ],
     },
     { label: n.admissions, href: href(locale, "/admissions") },
-    { label: n.news, href: href(locale, "/news") },
+    ...(hasNews ? [{ label: n.news, href: href(locale, "/news") }] : []),
     { label: n.contact, href: href(locale, "/contact") },
   ];
 
