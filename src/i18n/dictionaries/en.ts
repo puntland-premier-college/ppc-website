@@ -353,7 +353,7 @@ const en = {
     requirements: {
       eyebrow: "Admission requirements",
       title: "What you will need",
-      text: "These are the documents every application needs. You upload them as clear photos or scans (PDF, JPG or PNG) in the online form, or bring them to the Admissions Office.",
+      text: "These documents support your application. Uploading them in the online form is optional: you can upload clear photos or scans (PDF, JPG or PNG) now, or bring them to the Admissions Office later.",
       items: [
         { title: "Secondary school certificate", text: "Your secondary school certificate, or an equivalent qualification." },
         { title: "Academic transcript", text: "The transcript or results slip from your last school." },
@@ -420,7 +420,7 @@ const en = {
       contact: "We will use these details to contact you about your application.",
       family: "Who supports you, and who should we call in an emergency?",
       education: "Tell us about the last school or college you attended.",
-      documents: "Upload clear photos or scans. PDF, JPG, PNG or WEBP, up to 10 MB each.",
+      documents: "All documents are optional. If you have them, upload clear photos or scans: PDF, JPG, PNG or WEBP, up to 10 MB each.",
       review: "Check your details. You can go back to any step to make changes.",
     },
     fields: {
@@ -517,7 +517,7 @@ const en = {
     submitErrors: {
       rate_limited: "Too many applications were sent with these details today. Please try again tomorrow or contact the Admissions Office.",
       expired: "Your session expired while uploading. Please submit again.",
-      missing_documents: "Some required documents did not upload. Please check them and submit again.",
+      missing_documents: "Some documents did not upload. Please check them and submit again.",
       invalid: "Some details were not accepted. Please review your answers.",
       upload: "A document could not be uploaded. Check your connection and try again.",
       not_configured: "Online applications are not available right now. Please contact the Admissions Office.",
