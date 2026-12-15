@@ -8,11 +8,13 @@ export type ApplicationStep = (typeof APPLICATION_STEPS)[number];
 
 export const DOCUMENT_TYPES = ["photo", "national_id", "certificate", "transcript", "transfer_documents"] as const;
 export type DocumentType = (typeof DOCUMENT_TYPES)[number];
-export const REQUIRED_DOCUMENTS: readonly DocumentType[] = ["photo", "national_id", "certificate", "transcript"];
+/** All application documents are optional: applicants may submit without uploading any. */
+export const REQUIRED_DOCUMENTS: readonly DocumentType[] = [];
 
-/** Documents the applicant must upload (transfer students also need their transfer documents). */
+/** Documents the applicant must upload. None are required (also for transfer students). */
 export function requiredDocuments(admissionType: "new" | "transfer"): DocumentType[] {
-  return admissionType === "transfer" ? [...REQUIRED_DOCUMENTS, "transfer_documents"] : [...REQUIRED_DOCUMENTS];
+  void admissionType;
+  return [...REQUIRED_DOCUMENTS];
 }
 export const ALLOWED_FILE_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/webp"] as const;
 export const MAX_FILE_BYTES = 10 * 1024 * 1024;

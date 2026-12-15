@@ -354,7 +354,7 @@ const so: Dictionary = {
     requirements: {
       eyebrow: "Shuruudaha diiwaangelinta",
       title: "Waxa aad u baahan doonto",
-      text: "Kuwani waa dukumentiyada codsi kasta u baahan yahay. Waxaad u soo gelinaysaa sawirro ama iskaan cad (PDF, JPG ama PNG) foomka online-ka, ama keen Xafiiska Diiwaangelinta.",
+      text: "Dukumentiyadan waxay taageeraan codsigaaga. Soo gelintooda foomka online-ka waa ikhtiyaari: hadda waxaad soo gelin kartaa sawirro ama iskaan cad (PDF, JPG ama PNG), ama goor dambe keen Xafiiska Diiwaangelinta.",
       items: [
         { title: "Shahaadada dugsiga sare", text: "Shahaadada dugsiga sare, ama shahaado u dhiganta." },
         { title: "Natiijada waxbarashada", text: "Natiijada (transcript) ee dugsigii aad ugu dambeysay." },
@@ -421,7 +421,7 @@ const so: Dictionary = {
       contact: "Xogtan waxaan u isticmaaleynaa inaan kaala xiriirno codsigaaga.",
       family: "Yaa ku taageera, yaase la wacayaa haddii ay xaalad degdeg ah dhacdo?",
       education: "Noo sheeg dugsigii ama kulliyaddii ugu dambeysay ee aad dhigatay.",
-      documents: "Soo geli sawirro ama iskaan cad. PDF, JPG, PNG ama WEBP, mid kastaa ugu badnaan 10 MB.",
+      documents: "Dhammaan dukumentiyadu waa ikhtiyaari. Haddii aad haysato, soo geli sawirro ama iskaan cad: PDF, JPG, PNG ama WEBP, mid kastaa ugu badnaan 10 MB.",
       review: "Hubi xogtaada. Waad dib ugu noqon kartaa tallaabo kasta si aad wax uga beddesho.",
     },
     fields: {
@@ -518,7 +518,7 @@ const so: Dictionary = {
     submitErrors: {
       rate_limited: "Codsiyo badan ayaa maanta lagu diray xogtan. Fadlan berri isku day ama la xiriir Xafiiska Diiwaangelinta.",
       expired: "Waqtigii soo gelinta ayaa dhacay. Fadlan mar kale dir.",
-      missing_documents: "Qaar ka mid ah dukumentiyada qasabka ah lama soo gelin. Fadlan hubi oo mar kale dir.",
+      missing_documents: "Qaar ka mid ah dukumentiyada lama soo gelin. Fadlan hubi oo mar kale dir.",
       invalid: "Xogta qaar lama aqbalin. Fadlan dib u eeg jawaabahaaga.",
       upload: "Dukumenti lama soo gelin karin. Hubi internet-kaaga oo mar kale isku day.",
       not_configured: "Codsiyada online-ka hadda lama heli karo. Fadlan la xiriir Xafiiska Diiwaangelinta.",
