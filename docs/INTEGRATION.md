@@ -6,7 +6,9 @@ platform and (optionally) reads public academic data from it.
 
 ## 1. Platform links
 
-Set these environment variables to the existing platform routes:
+Portal, login and online learning default to `https://app.ppcollege.net` (`/`, `/login`
+and `/student/courses`, set in `src/config/site.ts`). These environment variables
+override the defaults:
 
 | Variable | Used by |
 | --- | --- |
@@ -15,8 +17,8 @@ Set these environment variables to the existing platform routes:
 | `NEXT_PUBLIC_LMS_URL` | "Online Learning" |
 | `NEXT_PUBLIC_APPLY_URL` | Every "Apply Now" button. If the platform has an online application, point this at it. Do not build a second one. |
 
-Unset links fall back to `/[lang]/student-services` (or `/[lang]/admissions#apply`),
-which explain the service and say the link is not yet connected, so no link is dead.
+When `NEXT_PUBLIC_APPLY_URL` is unset, "Apply Now" opens `/[lang]/apply` if Supabase is
+configured, otherwise `/[lang]/admissions#apply`, so no link is dead.
 Resolution lives in `src/lib/links.ts`.
 
 If the platform is served from the same domain (e.g. `/portal`), a relative path works too.

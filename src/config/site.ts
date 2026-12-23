@@ -53,13 +53,13 @@ export const siteConfig = {
 
   /**
    * Links into the existing PPC academic / e-learning platform.
-   * When a URL is not configured, links fall back to the on-site
-   * Student Services page, which explains the service.
+   * Portal, login and LMS default to the live platform; the environment
+   * variables override them. When `apply` is not configured, see `lib/links.ts`.
    */
   platform: {
-    portal: env(process.env.NEXT_PUBLIC_PORTAL_URL),
-    login: env(process.env.NEXT_PUBLIC_LOGIN_URL),
-    lms: env(process.env.NEXT_PUBLIC_LMS_URL),
+    portal: env(process.env.NEXT_PUBLIC_PORTAL_URL) ?? "https://app.ppcollege.net/",
+    login: env(process.env.NEXT_PUBLIC_LOGIN_URL) ?? "https://app.ppcollege.net/login",
+    lms: env(process.env.NEXT_PUBLIC_LMS_URL) ?? "https://app.ppcollege.net/student/courses",
     apply: env(process.env.NEXT_PUBLIC_APPLY_URL),
   },
 } as const;
